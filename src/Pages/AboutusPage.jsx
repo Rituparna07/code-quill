@@ -3,7 +3,7 @@ import React from 'react';
 const AboutLoanPortal = () => {
   return (
     <div className="mx-6 rounded-md max-w-7xl">
-      <h1 className="mb-8 font-serif text-4xl font-bold text-center text-orange-500 ">
+      <h1 className="mt-8 mb-6 font-serif text-3xl font-bold text-center text-orange-500 sm:mt-10 sm:mb-8 sm:text-4xl">
         About Loan Portal
       </h1>
 
@@ -18,8 +18,8 @@ const AboutLoanPortal = () => {
         </div>
 
         {/* Text Side */}
-        <div className="w-full md:w-[50%] text-base leading-6 text-justify text-gray-600 md:-ml-6 tracking-tight">
-          <p className="mb-10">
+        <div className="w-full md:w-[50%] text-sm sm:text-base leading-6 text-justify text-gray-600 md:-ml-6 tracking-tight px-1">
+          <p className="mb-6 sm:mb-10">
             In finance, a loan is the lending of money by one or more individuals, organizations,
             or other entities to other individuals or organizations. The recipient (i.e., the borrower)
             incurs a debt and is usually liable to pay interest on that debt until it is repaid, in addition

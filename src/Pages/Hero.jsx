@@ -1,10 +1,11 @@
 // src/Pages/Hero.jsx
 import React from 'react';
 import { motion } from 'framer-motion';
+// ✅ Now actually used below
 
 const Hero = () => {
     return (
-        <div className="min-h-screen bg-white">
+        <div>
             <div className="relative px-4 py-16 overflow-hidden text-center text-white bg-white">
                 {/* Background Image */}
                 <img
@@ -17,7 +18,7 @@ const Hero = () => {
                 {/* Text */}
                 <div className="relative z-10 max-w-3xl mx-auto h-[200px]">
                     <motion.p
-                        className="font-serif text-sm leading-normal tracking-normal text-center md:text-base"
+                        className="font-serif text-sm leading-normal tracking-normal text- md:text-base"
                         initial={{ x: 200, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ duration: 2, delay: 1.5 }}
@@ -41,7 +42,7 @@ const Hero = () => {
                 <div className="flex flex-col items-center md:flex-row md:justify-center gap-x-16">
                     {/* Gurugram Card */}
                     <motion.div
-                        className="relative w-full md:w-[36%] -mt-10"
+                        className="relative w-full md:w-[36%] -mt-6 md:mt-[-40px]"
                         initial={{ x: -100, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ duration: 1.5, delay: 2.2 }}
@@ -66,7 +67,7 @@ const Hero = () => {
 
                     {/* Mumbai Card */}
                     <motion.div
-                        className="relative w-full md:w-[36%] -mt-10"
+                        className="relative w-full md:w-[36%] -mt-1 md:mt-[-40px]"
                         initial={{ x: 100, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ duration: 1.5, delay: 2.4 }}

@@ -6,7 +6,7 @@ const Aboutus = () => {
     <div className="min-h-screen bg-white">
       {/* Header with Background Image and Overlay */}
       <div
-        className="relative flex flex-col items-center justify-center px-4 py-24 text-center text-white"
+        className="relative flex flex-col items-center justify-center px-4 py-16 text-center text-white sm:py-24"
         style={{
           backgroundImage: `url("https://pica.zhimg.com/v2-6aa6e5b1b65f8218731d317566995979_720w.jpg?source=172ae18b")`,
           backgroundSize: "cover",
@@ -21,20 +21,20 @@ const Aboutus = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.6, ease: 'easeInOut' }}
           viewport={{ once: true, amount: 0.3 }}
-          className="relative z-10"
+          className="relative z-10 max-w-full px-2"
         >
-          <h1 className="font-serif text-4xl font-bold tracking-wide text-white md:text-5xl">
+          <h1 className="font-serif text-3xl font-bold tracking-wide text-white sm:text-5xl">
             About Us
           </h1>
-          <p className="mt-3 text-base font-thin text-white">
+          <p className="mt-3 text-sm font-thin text-white sm:text-base">
             Empowering your financial needs with flexible and secure loan options.
           </p>
         </motion.div>
       </div>
 
       {/* About Section */}
-      <div className="px-4 py-12 mx-6 rounded-md max-w-7xl">
-        <h1 className="mb-8 font-serif text-4xl font-bold text-center text-black">
+      <div className="px-4 py-10 mx-4 rounded-md max-w-7xl sm:mx-6 sm:py-12">
+        <h1 className="mb-6 font-serif text-2xl font-bold text-center text-black sm:mb-8 sm:text-4xl">
           About Loan Portal
         </h1>
 
@@ -50,7 +50,7 @@ const Aboutus = () => {
             <img
               src="https://www.dhani-finance.com/images/loan2.jpg"
               alt="Secure loan application process"
-              className="w-full max-w-[390px] max-h-[260px] object-cover rounded-md shadow-lg"
+              className="w-full max-w-[490px] max-h-[270px] object-cover rounded-md shadow-lg"
             />
           </motion.div>
 
@@ -62,13 +62,13 @@ const Aboutus = () => {
             viewport={{ once: true, amount: 0.2 }}
             className="w-full md:w-[50%] text-base leading-6 text-justify text-gray-600 md:-ml-6 tracking-tight"
           >
-            <p className="mb-4">
+            <p className="mb-4 text-sm sm:text-base">
               In finance, a loan is the lending of money by one or more individuals, organizations,
               or other entities to other individuals, organizations etc. The recipient (i.e. the borrower)
               incurs a debt, and is usually liable to pay interest on that debt until it is repaid, and
               also to repay the principal amount borrowed.
             </p>
-            <p>
+            <p className="text-sm sm:text-base">
               The document evidencing the debt, e.g. a promissory note, will normally specify, among other
               things, the principal amount of money borrowed, the interest rate the lender is charging,
               and date of repayment. A loan entails the reallocation of the subject asset(s) for a period
