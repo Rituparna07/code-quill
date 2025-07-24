@@ -44,7 +44,7 @@ const Ourservices = () => {
   const [activeIndex, setActiveIndex] = useState(null);
 
   const toggleCard = (index) => {
-    setActiveIndex(prevIndex => prevIndex === index ? null : index);
+    setActiveIndex((prevIndex) => (prevIndex === index ? null : index));
   };
 
   return (
@@ -80,7 +80,6 @@ const Ourservices = () => {
                 <div className="card-description">
                   <p>{card.description}</p>
                 </div>
-                {/* Optional: Add Read More or CTA buttons here */}
               </div>
             </div>
           </div>

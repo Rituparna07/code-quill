@@ -1,7 +1,6 @@
 // src/Pages/Hero.jsx
 import React from 'react';
 import { motion } from 'framer-motion';
- // ✅ Now actually used below
 
 const Hero = () => {
     return (
@@ -18,7 +17,7 @@ const Hero = () => {
                 {/* Text */}
                 <div className="relative z-10 max-w-3xl mx-auto h-[200px]">
                     <motion.p
-                        className="font-serif text-sm leading-normal tracking-normal text-right md:text-base"
+                        className="font-serif text-sm leading-normal tracking-normal text-center md:text-base"
                         initial={{ x: 200, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ duration: 2, delay: 1.5 }}

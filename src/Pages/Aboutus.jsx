@@ -26,7 +26,7 @@ const Aboutus = () => {
           <h1 className="font-serif text-4xl font-bold tracking-wide text-white md:text-5xl">
             About Us
           </h1>
-          <p className="mt-3 text-sm font-thin text-white">
+          <p className="mt-3 text-base font-thin text-white">
             Empowering your financial needs with flexible and secure loan options.
           </p>
         </motion.div>
@@ -60,7 +60,7 @@ const Aboutus = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.6, ease: 'easeInOut' }}
             viewport={{ once: true, amount: 0.2 }}
-            className="w-full md:w-[50%] text-sm leading-6 text-justify text-gray-600 md:-ml-6 tracking-tight"
+            className="w-full md:w-[50%] text-base leading-6 text-justify text-gray-600 md:-ml-6 tracking-tight"
           >
             <p className="mb-4">
               In finance, a loan is the lending of money by one or more individuals, organizations,

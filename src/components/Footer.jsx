@@ -101,8 +101,8 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="pt-5 mt-5 text-xs text-center border-t border-white/20 text-white/70">
-        &copy; <span className="font-medium text-white">Dhani Finance India</span> {new Date().getFullYear()} | All Rights Reserved
+      <div className="pt-5 mt-5 text-base text-center border-t border-white/20 text-white/70">
+        &copy; <span className="font-medium text-white ">Dhani Finance India</span> {new Date().getFullYear()} | All Rights Reserved
       </div>
     </footer>
   );

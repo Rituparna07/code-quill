@@ -4,11 +4,13 @@ import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
 const LoanApplyForm = () => {
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-50">
-      <div className="grid w-full max-w-5xl grid-cols-1 overflow-hidden bg-white rounded-lg shadow-lg md:grid-cols-2">
+      {/* FULL OUTER BORDER ADDED BELOW */}
+      <div className="grid grid-cols-1 overflow-hidden bg-white border border-gray-300 rounded-lg shadow-md max-w-7xl md:grid-cols-2">
 
         {/* Left Section */}
-        <div className="relative flex flex-col justify-center px-8 py-10 text-white bg-gradient-to-br from-teal-600 to-emerald-500">
-          {/* Center Left Content */}
+        <div className="relative flex flex-col justify-center px-16 py-16 text-white bg-gradient-to-br from-teal-600 to-emerald-500">
+          {/* Left content here */}
+
           <div className="max-w-xs">
             <h2 className="mb-4 font-serif text-4xl font-bold">Apply for a Loan</h2>
             <p className="mb-4 text-sm">
@@ -21,10 +23,9 @@ const LoanApplyForm = () => {
             </ul>
           </div>
 
-          {/* WhatsApp & Email - Clickable */}
+          {/* WhatsApp & Email Section */}
           <div className="mt-10 bg-[#26b893] py-2 px-10 rounded shadow-md">
             <div className="flex flex-col items-start justify-between space-y-8 text-white sm:flex-row sm:space-y-0 sm:space-x-10">
-
               {/* WhatsApp */}
               <a
                 href="https://wa.me/918981437136"
@@ -57,7 +58,6 @@ const LoanApplyForm = () => {
                   <div className="text-sm font-light">support@dhani-finance.com</div>
                 </div>
               </a>
-
             </div>
           </div>
         </div>
@@ -65,33 +65,99 @@ const LoanApplyForm = () => {
         {/* Right Section - Form */}
         <div className="p-6 bg-white">
           <form className="grid grid-cols-1 gap-4 text-sm md:grid-cols-2">
-            {[
-              "Full Name",
-              "Mobile Number",
-              "Email Address",
-              "WhatsApp Number",
-              "Aadhaar Number",
-              "PAN Card Number",
-              "Bank Name",
-              "Account Number",
-              "IFSC Code",
-              "Loan Amount",
-            ].map((placeholder, index) => (
-              <div
-                key={index}
-                className="col-span-1 p-3 border rounded-md shadow-sm bg-gray-50"
-              >
-                <input
-                  type="text"
-                  placeholder={placeholder}
-                  className="w-full bg-transparent outline-none"
-                />
-              </div>
-            ))}
+            {/* Full Name - wide */}
+            <div className="col-span-2">
+              <input
+                type="text"
+                placeholder="Full Name"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
 
-            {/* Select Tenure */}
-            <div className="col-span-1 p-3 border rounded-md shadow-sm bg-gray-50">
-              <select className="w-full text-green-600 bg-transparent outline-none">
+            {/* Mobile Number */}
+            <div className="col-span-1">
+              <input
+                type="text"
+                placeholder="Mobile Number"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            {/* WhatsApp Number */}
+            <div className="col-span-1">
+              <input
+                type="text"
+                placeholder="WhatsApp Number"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            {/* Email - wide */}
+            <div className="col-span-2">
+              <input
+                type="text"
+                placeholder="Email Address"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            {/* Aadhaar Number */}
+            <div className="col-span-1">
+              <input
+                type="text"
+                placeholder="Aadhaar Number"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            {/* PAN Card Number */}
+            <div className="col-span-1">
+              <input
+                type="text"
+                placeholder="PAN Card Number"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            {/* Bank Name */}
+            <div className="col-span-1">
+              <input
+                type="text"
+                placeholder="Bank Name"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            {/* Account Number */}
+            <div className="col-span-1">
+              <input
+                type="text"
+                placeholder="Account Number"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            {/* IFSC Code */}
+            <div className="col-span-1">
+              <input
+                type="text"
+                placeholder="IFSC Code"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            {/* Loan Amount - wide */}
+            <div className="col-span-1 md:col-span-2">
+              <input
+                type="text"
+                placeholder="Loan Amount"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            {/* Tenure Select */}
+            <div className="col-span-1">
+              <select className="w-full p-3 text-gray-700 border border-gray-300 rounded-md outline-none focus:ring-2 focus:ring-emerald-500">
                 <option>-- Select Tenure --</option>
                 <option>6 Months</option>
                 <option>12 Months</option>
@@ -99,9 +165,9 @@ const LoanApplyForm = () => {
               </select>
             </div>
 
-            {/* Select Loan Type */}
-            <div className="col-span-1 p-3 border rounded-md shadow-sm bg-gray-50">
-              <select className="w-full text-green-600 bg-transparent outline-none">
+            {/* Loan Type Select */}
+            <div className="col-span-1">
+              <select className="w-full p-3 text-gray-700 border border-gray-300 rounded-md outline-none focus:ring-2 focus:ring-emerald-500">
                 <option>-- Select Loan Type --</option>
                 <option>Personal Loan</option>
                 <option>Business Loan</option>
@@ -113,12 +179,12 @@ const LoanApplyForm = () => {
               </select>
             </div>
 
-            {/* Address */}
-            <div className="col-span-2 p-3 border rounded-md shadow-sm bg-gray-50">
+            {/* Full Address */}
+            <div className="col-span-2">
               <textarea
                 placeholder="Full Address"
-                rows="2"
-                className="w-full bg-transparent outline-none resize-none"
+                rows="3"
+                className="w-full p-3 border border-gray-300 rounded-md outline-none resize-none focus:ring-2 focus:ring-emerald-500"
               ></textarea>
             </div>
 
@@ -126,7 +192,7 @@ const LoanApplyForm = () => {
             <div className="col-span-2">
               <button
                 type="submit"
-                className="py-2 mt-1 text-sm font-semibold text-white transition rounded w-52 bg-emerald-600 hover:bg-orange-500"
+                className="w-full py-2 mt-1 text-sm font-semibold text-white transition rounded bg-emerald-600 hover:bg-orange-500"
               >
                 Submit Application →
               </button>

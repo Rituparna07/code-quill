@@ -68,7 +68,7 @@ const Services = () => {
                     }}
                     initial="hidden"
                     animate="visible"
-                    className="z-10 mt-3 text-sm font-thin text-white drop-shadow-md"
+                    className="z-10 mt-3 text-base font-thin text-white drop-shadow-md"
                 >
                     Choose flexible loan options designed for your personal, business, and financial needs.
                 </motion.p>
@@ -105,7 +105,7 @@ const Services = () => {
                                     className="space-y-3 md:w-3/4"
                                 >
                                     <h2 className="text-2xl font-semibold">{loan.title}</h2>
-                                    <p className="text-sm text-justify text-gray-500 whitespace-pre-line">
+                                    <p className="text-base text-justify text-gray-500 whitespace-pre-line">
                                         {loan.description}
                                     </p>
                                 </motion.div>
