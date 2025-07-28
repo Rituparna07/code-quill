@@ -47,7 +47,7 @@ const LoanApplyForm = () => {
 
               {/* Email */}
               <a
-                href="mailto:support@dhani-finance.com"
+                href="mailto:support@mudra-finance.com"
                 className="flex items-center flex-1 space-x-3 hover:underline"
               >
                 <div className="text-3xl text-orange-500">
@@ -55,7 +55,7 @@ const LoanApplyForm = () => {
                 </div>
                 <div>
                   <div className="text-sm font-medium">Get in touch</div>
-                  <div className="text-sm font-light">support@dhani-finance.com</div>
+                  <div className="text-sm font-light">support@mudra-finance.com</div>
                 </div>
               </a>
             </div>

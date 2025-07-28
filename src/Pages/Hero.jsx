@@ -23,7 +23,7 @@ const Hero = () => {
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ duration: 2, delay: 1.5 }}
                     >
-                        At Dhani, we're dedicated to making a meaningful impact. Our business lines span capital markets, financial services, real estate, and more, aiming to create positive change in every community we reach.
+                        At mudra, we're dedicated to making a meaningful impact. Our business lines span capital markets, financial services, real estate, and more, aiming to create positive change in every community we reach.
                     </motion.p>
 
                     <motion.h2

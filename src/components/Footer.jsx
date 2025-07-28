@@ -9,7 +9,7 @@ const Footer = () => {
 
         {/* About Section */}
         <div>
-          <h2 className="mb-4 text-lg font-bold text-orange-400">About Dhani Finance India</h2>
+          <h2 className="mb-4 text-lg font-bold text-orange-400">About Mudra Finance India</h2>
           <p className="text-sm leading-6 text-justify text-white/90">
             A loan is when you receive money from a friend, bank or financial institution in exchange for future repayment of the principal, plus interest. Lenders charge interest to cover their risk.
           </p>
@@ -88,7 +88,7 @@ const Footer = () => {
           <div className="flex items-center mb-2 text-sm">
             <FaEnvelope className="mr-2 text-orange-500" />
             <span>
-              <span className="font-semibold">Email:</span> support@dhani-finance.com
+              <span className="font-semibold">Email:</span> support@mudra-finance.com
             </span>
           </div>
           <div className="flex items-center text-sm">
@@ -102,7 +102,7 @@ const Footer = () => {
 
       {/* Bottom Bar */}
       <div className="pt-5 mt-5 text-base text-center border-t border-white/20 text-white/70">
-        &copy; <span className="font-medium text-white ">Dhani Finance India</span> {new Date().getFullYear()} | All Rights Reserved
+        &copy; <span className="font-medium text-white ">Mudra Finance India</span> {new Date().getFullYear()} | All Rights Reserved
       </div>
     </footer>
   );

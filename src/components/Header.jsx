@@ -6,13 +6,13 @@ const Heading = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="relative flex items-center justify-between px-6 py-3 bg-white shadow">
+    <header className="relative flex items-center justify-between px-6 py-1 bg-white shadow">
       {/* Logo */}
       <div className="flex items-center">
         <img
-          src="https://www.dhani-finance.com/images/logo_web.png"
+          src="https://www.mudra.org.in/images/logo.png"
           alt="Dhani Logo"
-          className="h-auto w-28"
+          className="w-40 h-auto"
         />
       </div>
 
