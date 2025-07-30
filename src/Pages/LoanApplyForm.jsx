@@ -3,16 +3,12 @@ import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
 
 const LoanApplyForm = () => {
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50">
-      {/* FULL OUTER BORDER ADDED BELOW */}
-      <div className="grid grid-cols-1 overflow-hidden bg-white border border-gray-300 rounded-lg shadow-md max-w-7xl md:grid-cols-2">
-
+    <div className="flex items-center justify-center min-h-screen px-4 bg-gray-50">
+      <div className="grid w-full grid-cols-1 overflow-hidden bg-white border border-gray-300 rounded-lg shadow-md max-w-7xl md:grid-cols-2">
         {/* Left Section */}
-        <div className="relative flex flex-col justify-center px-16 py-16 text-white bg-gradient-to-br from-teal-600 to-emerald-500">
-          {/* Left content here */}
-
-          <div className="max-w-xs">
-            <h2 className="mb-4 font-serif text-4xl font-bold">Apply for a Loan</h2>
+        <div className="relative flex flex-col justify-center px-8 py-12 text-white bg-gradient-to-br from-teal-600 to-emerald-500">
+          <div className="max-w-sm">
+            <h2 className="mb-4 font-serif text-3xl font-bold">Apply for a Loan</h2>
             <p className="mb-4 text-sm">
               Quick and easy loan application. Fill out the form and we’ll get back to you shortly.
             </p>
@@ -23,17 +19,17 @@ const LoanApplyForm = () => {
             </ul>
           </div>
 
-          {/* WhatsApp & Email Section */}
-          <div className="mt-10 bg-[#26b893] py-2 px-10 rounded shadow-md">
-            <div className="flex flex-col items-start justify-between space-y-8 text-white sm:flex-row sm:space-y-0 sm:space-x-10">
+          {/* WhatsApp & Email */}
+          <div className="mt-10 bg-[#26b893] py-3 px-6 rounded shadow-md">
+            <div className="flex flex-col space-y-6 text-white sm:flex-row sm:space-y-0 sm:space-x-10">
               {/* WhatsApp */}
               <a
                 href="https://wa.me/918981437136"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-3 flex-[1.5] hover:underline"
+                className="flex items-center space-x-3 hover:underline"
               >
-                <div className="text-3xl text-orange-500">
+                <div className="text-2xl text-orange-500">
                   <FaWhatsapp />
                 </div>
                 <div>
@@ -43,14 +39,14 @@ const LoanApplyForm = () => {
               </a>
 
               {/* Divider */}
-              <div className="hidden w-px h-12 bg-white sm:block opacity-40"></div>
+              <div className="hidden w-px h-10 bg-white sm:block opacity-40"></div>
 
               {/* Email */}
               <a
                 href="mailto:support@mudra-finance.com"
-                className="flex items-center flex-1 space-x-3 hover:underline"
+                className="flex items-center space-x-3 hover:underline"
               >
-                <div className="text-3xl text-orange-500">
+                <div className="text-2xl text-orange-500">
                   <FaEnvelope />
                 </div>
                 <div>
@@ -62,62 +58,63 @@ const LoanApplyForm = () => {
           </div>
         </div>
 
-        <div className="p-6 bg-white">
-          <form className="grid grid-cols-1 gap-4 text-sm md:grid-cols-2">
-            <div className="col-span-2">
+        {/* Right Section */}
+        <div className="w-full p-6 bg-white sm:p-10">
+          <form className="grid grid-cols-1 gap-4 text-sm">
+            {/* Full Name */}
+            <div>
               <label className="block mb-1 text-sm font-bold text-gray-700">
                 Full Name
               </label>
               <input
                 type="text"
                 placeholder="Enter full name"
-                className="p-3 border border-gray-300 rounded-md shadow-sm outline-none w-80 focus:ring-2 focus:ring-emerald-500"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             {/* Mobile Number */}
-            <div className="col-span-1">
+            <div>
               <label className="block mb-1 text-sm font-bold text-gray-700">
                 Mobile Number
               </label>
               <input
                 type="text"
                 placeholder="Enter mobile number"
-                className="p-3 border border-gray-300 rounded-md shadow-sm outline-none w-80 focus:ring-2 focus:ring-emerald-500"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             {/* Email Address */}
-            <div className="col-span-2">
+            <div>
               <label className="block mb-1 text-sm font-bold text-gray-700">
                 Email Address
               </label>
               <input
-                type="text"
+                type="email"
                 placeholder="Enter email address"
-                className="p-3 border border-gray-300 rounded-md shadow-sm outline-none w-80 focus:ring-2 focus:ring-emerald-500"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
-
-            {/* Loan Amount - wide */}
-            <div className="col-span-1 md:col-span-2">
+            {/* Loan Amount */}
+            <div>
               <label className="block mb-1 text-sm font-bold text-gray-700">
                 Loan Amount
               </label>
               <input
                 type="text"
                 placeholder="Enter loan amount"
-                className="p-3 border border-gray-300 rounded-md shadow-sm outline-none w-80 focus:ring-2 focus:ring-emerald-500"
+                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
-            {/* Loan Type Select */}
-            <div className="col-span-1">
+            {/* Loan Type */}
+            <div>
               <label className="block mb-1 text-sm font-bold text-gray-700">
                 Loan Type
               </label>
-              <select className="p-3 text-gray-700 border border-gray-300 rounded-md outline-none w-80 focus:ring-2 focus:ring-emerald-500">
+              <select className="w-full p-3 text-gray-700 border border-gray-300 rounded-md outline-none focus:ring-2 focus:ring-emerald-500">
                 <option value="">-- Select Loan Type --</option>
                 <option>Personal Loan</option>
                 <option>Business Loan</option>
@@ -129,11 +126,11 @@ const LoanApplyForm = () => {
               </select>
             </div>
 
-            {/* Submit Button */}
-            <div className="col-span-2">
+            {/* Submit */}
+            <div>
               <button
                 type="submit"
-                className="w-48 py-2 mt-1 text-sm font-semibold text-center text-white transition rounded bg-emerald-600 hover:bg-orange-500"
+                className="w-full py-3 mt-2 text-sm font-semibold text-white transition rounded bg-emerald-600 hover:bg-orange-500"
               >
                 Submit Application →
               </button>
