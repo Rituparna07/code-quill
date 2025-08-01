@@ -3,20 +3,19 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { motion, useAnimation } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import Header from './components/Header';
+
+import Header from './components/Header'; // your nav with handleNav(section)
 import Footer from './components/Footer';
-import Hero from './Pages/Hero';
+
+import Home from './Pages/Home';
 import OurservicesPage from './Pages/OurservicesPage';
 import AboutusPage from './Pages/AboutusPage';
 import LoanProcess from './Pages/LoanProcess';
 import LoanApplyForm from './Pages/LoanApplyForm';
 import ContactPage from './Pages/ContactPage';
-import Aboutus from './Pages/Aboutus';
-import PrivacyPolicyCard from './Pages/PrivacyPolicyCard';
-import Services from './Pages/Services';
 import CheckStatus from './Pages/CheckStatus';
 
-
+// Scroll to top on route change
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -25,7 +24,7 @@ const ScrollToTop = () => {
   return null;
 };
 
-
+// Scroll fade animation wrapper
 const ScrollFadeUp = ({ children, delay = 0 }) => {
   const controls = useAnimation();
   const [ref, inView] = useInView({
@@ -38,7 +37,7 @@ const ScrollFadeUp = ({ children, delay = 0 }) => {
       controls.start({
         opacity: 1,
         y: 0,
-        transition: { duration: 1.2, delay, ease: 'easeOut' }, // ✅ slower & smooth
+        transition: { duration: 1.2, delay, ease: 'easeOut' },
       });
     } else {
       controls.start({
@@ -56,28 +55,42 @@ const ScrollFadeUp = ({ children, delay = 0 }) => {
   );
 };
 
+// ✅ Home Page wrapper with scroll-to-section logic
+function HomeWrapper() {
+  const location = useLocation();
+  const section = location.state?.section;
 
-function Home() {
+  useEffect(() => {
+    if (section) {
+      const el = document.getElementById(section);
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }, 500); // delay ensures animation mount
+      }
+    }
+  }, [section]);
+
   return (
     <>
       <ScrollFadeUp delay={0}>
-        <Hero />
+        <section id="home"><Home /></section>
       </ScrollFadeUp>
 
       <ScrollFadeUp delay={0.2}>
-        <AboutusPage />
+        <section id="aboutus"><AboutusPage /></section>
       </ScrollFadeUp>
 
       <ScrollFadeUp delay={0.4}>
-        <OurservicesPage />
+        <section id="services"><OurservicesPage /></section>
       </ScrollFadeUp>
 
       <ScrollFadeUp delay={0.6}>
-        <LoanApplyForm />
+        <section id="loanprocess"><LoanProcess /></section>
       </ScrollFadeUp>
 
       <ScrollFadeUp delay={0.8}>
-        <LoanProcess />
+        <section id="contact"><ContactPage /></section>
       </ScrollFadeUp>
     </>
   );
@@ -87,14 +100,10 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <Header />
+      <Header /> {/* Include buttons that call navigate('/', { state: { section: 'aboutus' } }) */}
 
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/aboutus" element={<Aboutus />} />
-        <Route path="/privacy" element={<PrivacyPolicyCard />} />
-        <Route path="/services" element={<Services />} />
+        <Route path="/" element={<HomeWrapper />} />
         <Route path="/status" element={<CheckStatus />} />
         <Route path="/apply" element={<LoanApplyForm />} />
       </Routes>

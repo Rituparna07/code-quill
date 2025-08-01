@@ -1,58 +1,68 @@
+// src/components/Heading.jsx
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { HiMenu, HiX } from 'react-icons/hi';
 
 const Heading = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleRedirect = (section) => {
+    if (section === 'status' || section === 'apply') {
+      navigate(`/${section}`);
+    } else {
+      navigate('/', { state: { section } });
+    }
+    setMenuOpen(false);
+  };
 
   return (
-    <header className="relative flex items-center justify-between px-6 py-1 bg-white shadow">
-      {/* Logo */}
+    <header className="relative flex items-center justify-between px-4 py-2 bg-white shadow md:px-6">
+      {/* Logo - left */}
       <div className="flex items-center">
         <img
-          src="https://www.mudra.org.in/images/logo.png"
+          src="https://www.mudraloanindia.org.in/public/front/img/logo.png"
           alt="Dhani Logo"
-          className="w-40 h-auto"
+          className="w-auto h-14 md:h-20"
         />
       </div>
 
-      {/* Hamburger Icon */}
+      {/* Hamburger Icon - right on mobile */}
       <div className="md:hidden">
         <button onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <HiX size={28} /> : <HiMenu size={28} />}
         </button>
       </div>
 
-      {/* Desktop Navigation */}
-      <nav className="items-center hidden ml-auto space-x-6 font-bold text-gray-700 text-bold md:flex">
-        <Link to="/" className="hover:text-orange-600">HOME</Link>
-        <Link to="/aboutus" className="hover:text-orange-600">ABOUT US</Link>
-        <Link to="/services" className="hover:text-orange-600">SERVICES</Link>
-        <Link to="/privacy" className="hover:text-orange-600">PRIVACY</Link>
-        <Link to="/status" className="hover:text-orange-600">CHECK STATUS</Link>
-        <Link
-          to="/apply"
-          className="px-5 py-2 font-bold text-white bg-orange-600 rounded hover:bg-blue-700"
+      {/* Desktop Navigation - hidden on small */}
+      <nav className="items-center hidden ml-auto space-x-6 font-bold text-gray-700 md:flex">
+        <button onClick={() => handleRedirect('home')} className="hover:text-orange-700">HOME</button>
+        <button onClick={() => handleRedirect('aboutus')} className="hover:text-orange-700">ABOUT US</button>
+        <button onClick={() => handleRedirect('services')} className="hover:text-orange-700">SERVICES</button>
+        <button onClick={() => handleRedirect('status')} className="hover:text-orange-700">CHECK STATUS</button>
+        <button onClick={() => handleRedirect('contact')} className="hover:text-orange-700">CONTACT US</button>
+        <button
+          onClick={() => handleRedirect('apply')}
+          className="px-5 py-2 font-bold text-white bg-orange-700 rounded hover:bg-orange-800"
         >
           Apply
-        </Link>
+        </button>
       </nav>
 
-      {/* Mobile Navigation */}
+      {/* Mobile Navigation - visible when menuOpen */}
       {menuOpen && (
-        <div className="absolute left-0 right-0 z-50 flex flex-col items-start px-6 py-4 space-y-4 text-base font-bold text-gray-700 bg-white shadow-md top-16 md:hidden">
-          <Link to="/" onClick={() => setMenuOpen(false)} className="hover:text-orange-600">HOME</Link>
-          <Link to="/aboutus" onClick={() => setMenuOpen(false)} className="hover:text-orange-600">ABOUT US</Link>
-          <Link to="/services" onClick={() => setMenuOpen(false)} className="hover:text-orange-600">SERVICES</Link>
-          <Link to="/privacy" onClick={() => setMenuOpen(false)} className="hover:text-orange-600">PRIVACY</Link>
-          <Link to="/status" onClick={() => setMenuOpen(false)} className="hover:text-orange-600">CHECK STATUS</Link>
-          <Link
-            to="/apply"
-            onClick={() => setMenuOpen(false)}
-            className="px-5 py-2 font-bold text-white bg-orange-600 rounded hover:bg-blue-700"
+        <div className="absolute left-0 right-0 z-50 flex flex-col items-start px-6 py-5 space-y-4 text-base font-bold text-gray-700 bg-white shadow-md top-[68px] md:hidden">
+          <button onClick={() => handleRedirect('home')} className="hover:text-orange-600">HOME</button>
+          <button onClick={() => handleRedirect('aboutus')} className="hover:text-orange-600">ABOUT US</button>
+          <button onClick={() => handleRedirect('services')} className="hover:text-orange-600">SERVICES</button>
+          <button onClick={() => handleRedirect('privacy')} className="hover:text-orange-600">PRIVACY</button>
+          <button onClick={() => handleRedirect('status')} className="hover:text-orange-600">CHECK STATUS</button>
+          <button
+            onClick={() => handleRedirect('apply')}
+            className="px-5 py-2 font-bold text-white bg-orange-700 rounded hover:bg-orange-900"
           >
             Apply
-          </Link>
+          </button>
         </div>
       )}
     </header>

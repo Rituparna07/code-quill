@@ -1,169 +1,28 @@
-@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,200,300,600,700,900');
-
-* {
-  box-sizing: border-box;
+.mudra-section {
+  background: #f3a93c; /* orange-yellow background like on the site */
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
 }
 
-body {
-  font-family: 'Source Sans Pro', sans-serif;
-  margin: 0;
-  padding: 0;
+.mudra-banner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: url('https://mudraloanindia.org.in/assets/img/round-bg.png') no-repeat center;
+  background-size: cover;
+  padding: 20px;
+  border-radius: 10px;
 }
 
-.heading {
-  margin: 30px 0;
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #f97316;
-  text-align: center;
-  font-family: serif;
-}
-
-.cards {
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.card {
-  background: #e5e1e1;
-  border-radius: 20px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-  display: inline-block;
-  vertical-align: top;
-    width: 31.33%; /* 3 cards per row with some spacing */
-  margin: 1%;
-  transition: all 0.3s ease-in;
-  overflow: hidden;
-  min-width: 200px;
-  text-align: left;
-}
-
-.card__image-holder {
-  margin-top: 10%;
-  width: 100%;
-  height: 130px;
-  overflow: hidden;
-}
-
-.card__image {
-  width: 110px;
+.modi-img img {
+  width: 300px;
   height: auto;
-  display: block;
-  margin: 0 auto;
+  margin-right: 20px;
 }
 
-.card-title {
-  background: rgba(41, 43, 166, 0.1);
-  padding: 15px;
-  position: relative;
+.photo-collage img {
+  width: 700px;
+  height: auto;
+  border-radius: 10px;
 }
-
-.card-title h2 {
-  font-size: 20px;
-  font-weight: bold;
-  margin: 0;
-  text-align: left;
-}
-
-.toggle-info.btn {
-  border-radius: 32px;
-  height: 32px;
-  padding: 0;
-  position: absolute;
-  right: 15px;
-  top: 10px;
-  width: 32px;
-  cursor: pointer;
-}
-
-.toggle-info.btn span {
-  background: #000;
-  display: block;
-  height: 2px;
-  position: absolute;
-  top: 16px;
-  transition: all 0.15s ease-out;
-  width: 12px;
-}
-
-.toggle-info.btn span.left {
-  right: 14px;
-  transform: rotate(45deg);
-}
-
-.toggle-info.btn span.right {
-  left: 14px;
-  transform: rotate(-45deg);
-}
-
-.card-flap-wrapper {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-  background: #f4f7fe;
-}
-
-.card.show .card-flap-wrapper {
-  max-height: 300px;
-  background: rgba(41, 43, 166, 0.1);
-  padding-bottom: 10px;
-}
-
-.card-flap {
-  padding: 15px;
-  position: relative;
-}
-
-.cardsData-description {
-  text-align: justify;
-  font-size: 14px;
-  text-align: left;
-  margin-bottom: 10px;
-}
-
-.cardsData-actions {
-  text-align: center;
-}
-
-a.btn {
-  background: #0096a0;
-  border-radius: 4px;
-  box-shadow: 0 2px 0px 0 rgba(0, 0, 0, 0.25);
-  color: #ffffff;
-  display: inline-block;
-  padding: 6px 30px 8px;
-  text-decoration: none;
-  transition: all 0.25s ease-out;
-}
-
-a.btn:hover {
-  background: #0ebac7;
-  transform: translateY(-2px);
-}
-
-a.btn:active {
-  background: #007c85;
-  transform: translateY(1px);
-}
-
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .card {
-    width: 31%;
-  }
-}
-
-@media (max-width: 768px) {
-  .card {
-    width: 48%;
-  }
-}
-
-@media (max-width: 480px) {
-  .card {
-    width: 96%;
-  }
-}
-
-

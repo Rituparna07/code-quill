@@ -1,108 +1,64 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { FaAngleRight, FaMapMarkerAlt, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
+
 
 const Footer = () => {
   return (
-    <footer className="bg-[#1e3a8a] text-white px-6 py-1">
-      <div className="grid grid-cols-1 gap-10 mx-auto max-w-7xl sm:grid-cols-2 md:grid-cols-4">
+    <footer className="bg-[#16191e] text-white px-6 pt-10 pb-5">
+      <div className="grid grid-cols-1 gap-10 mx-auto max-w-7xl sm:grid-cols-2 lg:grid-cols-2">
 
-        {/* About Section */}
-        <div>
-          <h2 className="mb-4 text-lg font-bold text-orange-400">About Mudra Finance India</h2>
-          <p className="text-sm leading-6 text-justify text-white/90">
-            A loan is when you receive money from a friend, bank or financial institution in exchange for future repayment of the principal, plus interest. Lenders charge interest to cover their risk.
-          </p>
-        </div>
-
-        {/* Useful Links */}
-        <div>
-          <h2 className="mb-4 text-lg font-bold text-orange-400">Useful Links</h2>
-          <ul className="space-y-3 text-sm">
-            <li className="flex items-center transition hover:text-orange-300">
-              <FaAngleRight className="mr-2 text-xs" />
-              <Link to="/" className="no-underline">Home</Link>
-            </li>
-            <li className="flex items-center transition hover:text-orange-300">
-              <FaAngleRight className="mr-2 text-xs" />
-              <Link to="/privacy" className="no-underline">Privacy</Link>
-            </li>
-            <li className="flex items-center transition hover:text-orange-300">
-              <FaAngleRight className="mr-2 text-xs" />
-              <Link to="/aboutus" className="no-underline">About Us</Link>
-            </li>
-            <li className="flex items-center transition hover:text-orange-300">
-              <FaAngleRight className="mr-2 text-xs" />
-              <Link to="/contact" className="no-underline">Contact Us</Link>
-            </li>
-            <li className="flex items-center transition hover:text-orange-300">
-              <FaAngleRight className="mr-2 text-xs" />
-              <Link to="/apply" className="no-underline">Apply For Loan</Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Loan Categories */}
-        <div>
-          <h2 className="mb-4 text-lg font-bold text-orange-400">Loan Categories</h2>
-          <ul className="space-y-3 text-sm">
-            <li className="flex items-center gap-2 transition-all hover:text-orange-300">
-              <FaAngleRight className="text-xs mt-[1px]" />
-              <Link to="/services" className="no-underline">Personal Loans</Link>
-            </li>
-            <li className="flex items-center gap-2 transition-all hover:text-orange-300">
-              <FaAngleRight className="text-xs mt-[1px]" />
-              <Link to="/services" className="no-underline">Business Loans</Link>
-            </li>
-            <li className="flex items-center gap-2 transition-all hover:text-orange-300">
-              <FaAngleRight className="text-xs mt-[1px]" />
-              <Link to="/services" className="no-underline">Car Loan</Link>
-            </li>
-            <li className="flex items-center gap-2 transition-all hover:text-orange-300">
-              <FaAngleRight className="text-xs mt-[1px]" />
-              <Link to="/services" className="no-underline">Home Loan</Link>
-            </li>
-            <li className="flex items-center gap-2 transition-all hover:text-orange-300">
-              <FaAngleRight className="text-xs mt-[1px]" />
-              <Link to="/services" className="no-underline">Education Loan</Link>
-            </li>
-            <li className="flex items-center gap-2 transition-all hover:text-orange-300">
-              <FaAngleRight className="text-xs mt-[1px]" />
-              <Link to="/services" className="no-underline">Agriculture Loan</Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Contact Info */}
-        <div>
-          <h2 className="mb-4 text-lg font-bold text-orange-500">Contact Us</h2>
-          <div className="flex items-start mb-3 text-sm">
-            <FaMapMarkerAlt className="mt-1 mr-2 text-orange-500" />
-            <span>
-              <span className="font-semibold">Address:</span><br />
-              37, Panchkori Sadhukhan Rd, Natagarh,<br />
-              Kadamtala Bazar, Binoy Pally,<br />
-              Kolkata, West Bengal 700113
-            </span>
+        {/* Purpose Section */}
+        <div className="flex items-start space-x-4">
+          <img
+            src="https://www.mudraloanindia.org.in/public/front/img/favicon.png" // Replace with your actual image path
+            alt="Mudra Logo"
+            className="object-contain w-20 h-20"
+          />
+          <div>
+            <h2 className="mb-2 text-lg font-semibold text-yellow-400">
+              THE PURPOSE OF MUDRA LOAN
+            </h2>
+            <p className="text-sm leading-6 text-white/80">
+              Mudra Yojna is extended for a variety of purposes which provides income generation and
+              employment creation in Manufacturing, Services, Retail and Agri. Allied Activities.
+            </p>
           </div>
-          <div className="flex items-center mb-2 text-sm">
-            <FaEnvelope className="mr-2 text-orange-500" />
-            <span>
-              <span className="font-semibold">Email:</span> support@mudra-finance.com
-            </span>
-          </div>
-          <div className="flex items-center text-sm">
-            <FaPhoneAlt className="mr-2 text-orange-500" />
-            <span>
-              <span className="font-semibold">Phone:</span> +91 8981437136
-            </span>
+        </div>
+
+        {/* Contact Section */}
+        <div>
+          <h2 className="mb-4 text-lg font-semibold text-yellow-400">CONTACT US</h2>
+          <div className="space-y-3 text-sm">
+            <div className="flex items-center">
+              <span className="w-24 font-semibold text-white">Helpline:</span>
+              <a href="tel:+919800136437" className="text-blue-400 hover:underline">
+                +91 9134254602
+              </a>
+            </div>
+            <div className="flex items-center">
+              <span className="w-24 font-semibold text-white">CIN:</span>
+              <span className="text-yellow-400">U65100MH2015PLC274695</span>
+            </div>
+            <div className="flex items-start">
+              <span className="w-24 font-semibold text-white">Address:</span>
+              <span>
+                SWAVALAMBAN BHAVAN, C-11, G-BLOCK,<br />
+                BANDRA KURLA COMPLEX, BANDRA EAST,<br />
+                MUMBAI – 400 051
+              </span>
+            </div>
+            <div className="flex items-center">
+              <span className="w-24 font-semibold text-white">Email Id:</span>
+              <a href="Info@mudraloan.in" className="text-white/90 hover:underline">
+                Info@mudraloan.in
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Bottom Bar */}
-      <div className="pt-5 mt-5 text-base text-center border-t border-white/20 text-white/70">
-        &copy; <span className="font-medium text-white ">Mudra Finance India</span> {new Date().getFullYear()} | All Rights Reserved
+      <div className="pt-4 mt-8 text-sm text-center border-t border-white/20 text-white/60">
+        Mudra Loan India
       </div>
     </footer>
   );

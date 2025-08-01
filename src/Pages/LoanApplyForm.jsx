@@ -1,142 +1,294 @@
-import React from "react";
-import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
+import React, { useState } from "react";
+import {
+  FaUser,
+  FaEnvelope,
+  FaCalendarAlt,
+  FaMobileAlt,
+  FaRupeeSign,
+} from "react-icons/fa";
 
 const LoanApplyForm = () => {
+  const [formData, setFormData] = useState({
+    surname: "Mr.",
+    fullName: "",
+    dob: "",
+    state: "",
+    email: "",
+    mobile: "",
+    account: "",
+    ifsc: "",
+    aadhar: "",
+    pan: "",
+    loanType: "",
+    loanAmount: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form submitted:", formData);
+    alert("Application submitted successfully!");
+  };
+
   return (
-    <div className="flex items-center justify-center min-h-screen px-4 bg-gray-50">
-      <div className="grid w-full grid-cols-1 overflow-hidden bg-white border border-gray-300 rounded-lg shadow-md max-w-7xl md:grid-cols-2">
-        {/* Left Section */}
-        <div className="relative flex flex-col justify-center px-8 py-12 text-white bg-gradient-to-br from-teal-600 to-emerald-500">
-          <div className="max-w-sm">
-            <h2 className="mb-4 font-serif text-3xl font-bold">Apply for a Loan</h2>
-            <p className="mb-4 text-sm">
-              Quick and easy loan application. Fill out the form and we’ll get back to you shortly.
-            </p>
-            <ul className="space-y-1 text-xs">
-              <li>✔ Instant processing</li>
-              <li>✔ Minimum documents</li>
-              <li>✔ All types of loans</li>
-            </ul>
+    <div className="flex items-start justify-center min-h-screen px-4 py-8 bg-gradient-to-r from-red-100 via-red-50 to-white">
+      <div className="w-full max-w-6xl p-4 md:p-10 lg:p-12">
+        <h2 className="mb-8 text-2xl font-bold text-center text-red-700 md:text-4xl">
+          APPLY FOR MUDRA LOAN
+        </h2>
+        <form
+          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+          onSubmit={handleSubmit}
+        >
+          {/* Surname */}
+          <div>
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              Surname <span className="text-red-600">*</span>
+            </label>
+            <select
+              name="surname"
+              value={formData.surname}
+              onChange={handleChange}
+              className="w-full px-4 py-2 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            >
+              <option>Mr.</option>
+              <option>Mrs.</option>
+              <option>Ms.</option>
+            </select>
           </div>
 
-          {/* WhatsApp & Email */}
-          <div className="mt-10 bg-[#26b893] py-3 px-6 rounded shadow-md">
-            <div className="flex flex-col space-y-6 text-white sm:flex-row sm:space-y-0 sm:space-x-10">
-              {/* WhatsApp */}
-              <a
-                href="https://wa.me/918981437136"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center space-x-3 hover:underline"
-              >
-                <div className="text-2xl text-orange-500">
-                  <FaWhatsapp />
-                </div>
-                <div>
-                  <div className="text-sm font-medium">What’s App Chat</div>
-                  <div className="text-sm font-light">+91 8981437136</div>
-                </div>
-              </a>
-
-              {/* Divider */}
-              <div className="hidden w-px h-10 bg-white sm:block opacity-40"></div>
-
-              {/* Email */}
-              <a
-                href="mailto:support@mudra-finance.com"
-                className="flex items-center space-x-3 hover:underline"
-              >
-                <div className="text-2xl text-orange-500">
-                  <FaEnvelope />
-                </div>
-                <div>
-                  <div className="text-sm font-medium">Get in touch</div>
-                  <div className="text-sm font-light">support@mudra-finance.com</div>
-                </div>
-              </a>
-            </div>
+          {/* Full Name */}
+          <div className="relative">
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              Full Name <span className="text-red-600">*</span>
+            </label>
+            <FaUser className="absolute text-red-500 top-9 left-3" />
+            <input
+              name="fullName"
+              type="text"
+              value={formData.fullName}
+              onChange={handleChange}
+              placeholder="Your full name"
+              className="w-full py-2 pl-10 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            />
           </div>
-        </div>
 
-        {/* Right Section */}
-        <div className="w-full p-6 bg-white sm:p-10">
-          <form className="grid grid-cols-1 gap-4 text-sm">
-            {/* Full Name */}
-            <div>
-              <label className="block mb-1 text-sm font-bold text-gray-700">
-                Full Name
-              </label>
-              <input
-                type="text"
-                placeholder="Enter full name"
-                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
+          {/* Date of Birth */}
+          <div className="relative">
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              Date of Birth <span className="text-red-600">*</span>
+            </label>
+            <FaCalendarAlt className="absolute text-red-500 top-9 left-3" />
+            <input
+              name="dob"
+              type="date"
+              value={formData.dob}
+              onChange={handleChange}
+              className="w-full py-2 pl-10 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            />
+          </div>
 
-            {/* Mobile Number */}
-            <div>
-              <label className="block mb-1 text-sm font-bold text-gray-700">
-                Mobile Number
-              </label>
-              <input
-                type="text"
-                placeholder="Enter mobile number"
-                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
+          {/* State */}
+          <div>
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              State <span className="text-red-600">*</span>
+            </label>
+            <select
+              name="state"
+              value={formData.state}
+              onChange={handleChange}
+              className="w-full px-4 py-2 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            >
+              <option value="">Select State</option>
+              <option>Andhra Pradesh</option>
+              <option>Arunachal Pradesh</option>
+              <option>Assam</option>
+              <option>Bihar</option>
+              <option>Chhattisgarh</option>
+              <option>Goa</option>
+              <option>Gujarat</option>
+              <option>Haryana</option>
+              <option>Himachal Pradesh</option>
+              <option>Jharkhand</option>
+              <option>Karnataka</option>
+              <option>Kerala</option>
+              <option>Madhya Pradesh</option>
+              <option>Maharashtra</option>
+              <option>Manipur</option>
+              <option>Meghalaya</option>
+              <option>Mizoram</option>
+              <option>Nagaland</option>
+              <option>Odisha</option>
+              <option>Punjab</option>
+              <option>Rajasthan</option>
+              <option>Sikkim</option>
+              <option>Tamil Nadu</option>
+              <option>Telangana</option>
+              <option>Tripura</option>
+              <option>Uttar Pradesh</option>
+              <option>Uttarakhand</option>
+              <option>West Bengal</option>
+              <option>Andaman and Nicobar Islands</option>
+              <option>Chandigarh</option>
+              <option>Dadra and Nagar Haveli and Daman and Diu</option>
+              <option>Delhi</option>
+              <option>Lakshadweep</option>
+              <option>Puducherry</option>
+              <option>Ladakh</option>
+              <option>Jammu and Kashmir</option>
+            </select>
+          </div>
 
-            {/* Email Address */}
-            <div>
-              <label className="block mb-1 text-sm font-bold text-gray-700">
-                Email Address
-              </label>
-              <input
-                type="email"
-                placeholder="Enter email address"
-                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
+          {/* Email */}
+          <div className="relative">
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              Email Id <span className="text-red-600">*</span>
+            </label>
+            <FaEnvelope className="absolute text-red-500 top-9 left-3" />
+            <input
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="you@example.com"
+              className="w-full py-2 pl-10 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            />
+          </div>
 
-            {/* Loan Amount */}
-            <div>
-              <label className="block mb-1 text-sm font-bold text-gray-700">
-                Loan Amount
-              </label>
-              <input
-                type="text"
-                placeholder="Enter loan amount"
-                className="w-full p-3 border border-gray-300 rounded-md shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
+          {/* Mobile */}
+          <div className="relative">
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              Mobile Number <span className="text-red-600">*</span>
+            </label>
+            <FaMobileAlt className="absolute text-red-500 top-9 left-3" />
+            <input
+              name="mobile"
+              type="tel"
+              value={formData.mobile}
+              onChange={handleChange}
+              placeholder="+91 9876543210"
+              className="w-full py-2 pl-10 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            />
+          </div>
 
-            {/* Loan Type */}
-            <div>
-              <label className="block mb-1 text-sm font-bold text-gray-700">
-                Loan Type
-              </label>
-              <select className="w-full p-3 text-gray-700 border border-gray-300 rounded-md outline-none focus:ring-2 focus:ring-emerald-500">
-                <option value="">-- Select Loan Type --</option>
-                <option>Personal Loan</option>
-                <option>Business Loan</option>
-                <option>Education Loan</option>
-                <option>Agriculture Loan</option>
-                <option>Mark-Sheet Loan</option>
-                <option>Home Loan</option>
-                <option>Other</option>
-              </select>
-            </div>
+          {/* Account No */}
+          <div>
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              A/C No. <span className="text-red-600">*</span>
+            </label>
+            <input
+              name="account"
+              type="text"
+              value={formData.account}
+              onChange={handleChange}
+              placeholder="Account Number"
+              className="w-full px-4 py-2 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            />
+          </div>
 
-            {/* Submit */}
-            <div>
-              <button
-                type="submit"
-                className="w-full py-3 mt-2 text-sm font-semibold text-white transition rounded bg-emerald-600 hover:bg-orange-500"
-              >
-                Submit Application →
-              </button>
-            </div>
-          </form>
-        </div>
+          {/* IFSC */}
+          <div>
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              IFSC Code <span className="text-red-600">*</span>
+            </label>
+            <input
+              name="ifsc"
+              type="text"
+              value={formData.ifsc}
+              onChange={handleChange}
+              placeholder="Bank IFSC Code"
+              className="w-full px-4 py-2 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            />
+          </div>
+
+          {/* Aadhar */}
+          <div>
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              Aadhar Card No. <span className="text-red-600">*</span>
+            </label>
+            <input
+              name="aadhar"
+              type="text"
+              value={formData.aadhar}
+              onChange={handleChange}
+              placeholder="Aadhar Number"
+              className="w-full px-4 py-2 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            />
+          </div>
+
+          {/* PAN */}
+          <div>
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              PAN Card No. <span className="text-red-600">*</span>
+            </label>
+            <input
+              name="pan"
+              type="text"
+              value={formData.pan}
+              onChange={handleChange}
+              placeholder="PAN Number"
+              className="w-full px-4 py-2 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            />
+          </div>
+
+          {/* Loan Type */}
+          <div>
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              Loan Type <span className="text-red-600">*</span>
+            </label>
+            <select
+              name="loanType"
+              value={formData.loanType}
+              onChange={handleChange}
+              className="w-full px-4 py-2 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            >
+              <option value="">Select Loan Type</option>
+              <option>Salary Loan</option>
+              <option>Business Loan</option>
+              <option>Mudra Loan</option>
+              <option>Home Loan</option>
+              <option>Tarun Loan</option>
+              <option>Shishu Loan</option>
+              <option>Personal Loan</option>
+              <option>Education Loan</option>
+              <option>Medical Loan</option>
+              <option>Car Loan</option>
+            </select>
+          </div>
+
+          {/* Loan Amount */}
+          <div className="relative">
+            <label className="block mb-1 text-sm font-medium text-gray-700">
+              Loan Amount <span className="text-red-600">*</span>
+            </label>
+            <FaRupeeSign className="absolute text-red-500 top-9 left-3" />
+            <input
+              name="loanAmount"
+              type="text"
+              value={formData.loanAmount}
+              onChange={handleChange}
+              placeholder="Required Amount"
+              className="w-full py-2 pl-10 text-sm transition border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+            />
+          </div>
+
+          {/* Submit Button */}
+          <div className="flex justify-center mt-8 md:col-span-2">
+            <button
+              type="submit"
+              className="flex items-center justify-center gap-2 px-8 py-3 text-sm font-bold text-white transition bg-red-700 rounded-md hover:bg-red-800 focus:ring-4 focus:ring-red-300"
+            >
+              Submit Application →
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );
