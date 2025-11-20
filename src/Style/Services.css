@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+
+html {
+  font-family: sans-serif;
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.color-white {
+  color: #fff;
+}
+
+.box-container {
+  display: flex;
+  justify-content: center;        /* Center the cards in the row */
+  align-items: flex-start;        /* Align cards to top */
+  flex-direction: row;            /* Cards in a row */
+  flex-wrap: wrap;                /* Keep 3 cards in a single line */
+  gap: 60px;                      /* Space between cards */
+  width: 100%;
+}
+
+.box-item {
+  position: relative;
+  -webkit-backface-visibility: hidden;
+  width: 300px;                   /* Fixed card width */
+  max-width: 100%;
+  flex: 0 0 auto;                 /* Do not allow cards to shrink */
+}
+
+.flip-box {
+  -ms-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+
+.flip-box-front,
+.flip-box-back {
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  min-height: 300px;              /* Card height */
+  -ms-transition: transform 0.7s cubic-bezier(.4,.2,.2,1);
+  transition: transform 0.7s cubic-bezier(.4,.2,.2,1);
+  -webkit-transition: transform 0.7s cubic-bezier(.4,.2,.2,1);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-box-front {
+  -ms-transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+  transform: rotateY(0deg);
+  -webkit-transform-style: preserve-3d;
+  -ms-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+.flip-box:hover .flip-box-front {
+  -ms-transform: rotateY(-180deg);
+  -webkit-transform: rotateY(-180deg);
+  transform: rotateY(-180deg);
+  -webkit-transform-style: preserve-3d;
+  -ms-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+.flip-box-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  -ms-transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+  -webkit-transform-style: preserve-3d;
+  -ms-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+.flip-box:hover .flip-box-back {
+  -ms-transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+  transform: rotateY(0deg);
+  -webkit-transform-style: preserve-3d;
+  -ms-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+.flip-box .inner {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  padding: 40px;
+  outline: 1px solid transparent;
+  -webkit-perspective: inherit;
+  perspective: inherit;
+  z-index: 2;
+  transform: translateY(-50%) translateZ(60px) scale(.94);
+  -webkit-transform: translateY(-50%) translateZ(60px) scale(.94);
+  -ms-transform: translateY(-50%) translateZ(60px) scale(.94);
+  top: 50%;
+}
+
+/* Title navy blue */
+.flip-box-header {
+  font-size: 24px;
+  color: #2ecc71; /* Navy Blue */
+  font-weight: 600;
+}
+
+/* Description green */
+.flip-box p {
+  font-size: 16px;
+  line-height: 1.4em;
+  color: white; /* Green */
+}
+
+/* Arrow tint navy blue */
+.flip-box-img {
+  margin-top: 20px;
+  padding: 10px 85px; /* default desktop/tablet ke liye */
+}
+
+/* Mobile view ke liye */
+@media (max-width: 768px) {
+  .flip-box-img {
+    padding: 10px 40px; /* mobile par chhota padding */
+  }
+}
+
+@media (max-width: 480px) {
+  .flip-box-img {
+    padding: 10px 98px; /* extra small devices */
+  }
+}
+
+
+/* Button navy blue with green hover */
+.flip-box-button {
+  background-color: transparent;
+  border: 2px solid;
+  border-image: linear-gradient(90deg, #001f3f, #2ecc71) 1;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 20px;
+  padding: 10px 18px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.flip-box-button:hover {
+  color: #fff;
+  background-color: #2ecc71; /* Green */
+  border-color: #2ecc71;
+}
+
+.services-section {
+  text-align: center;
+  padding: 60px 100px;
+}
+
+/* Heading navy blue */
+.services-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: 'Merriweather', serif;
+  color: #003366; /* Navy Blue */
+}
+
+/* Description green */
+.services-description {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.0rem;
+  color: black; 
+  margin-bottom: 30px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* ===== Mobile & Tablet Responsiveness ===== */
+@media screen and (max-width: 1200px) {
+  .services-section {
+    padding: 50px 50px;
+  }
+  .box-container {
+    gap: 40px;
+    justify-content: center;
+  }
+  .box-item {
+    width: 280px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .services-section {
+    padding: 40px 30px;
+  }
+  .box-container {
+    gap: 30px;
+  }
+  .box-item {
+    width: 240px;
+  }
+  .flip-box-header {
+    font-size: 22px;
+  }
+  .flip-box p {
+    font-size: 15px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .services-section {
+    padding: 30px 20px;
+  }
+  .box-container {
+    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .box-item {
+    width: 90%; /* almost full width */
+  }
+  .flip-box-header {
+    font-size: 20px;
+  }
+  .flip-box p {
+    font-size: 14px;
+  }
+  .flip-box-button {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .services-section {
+    padding: 20px 15px;
+  }
+  .services-heading {
+    font-size: 2rem;
+  }
+  .services-description {
+    font-size: 0.95rem;
+  }
+  .box-item {
+    width: 100%;
+  }
+  .flip-box-header {
+    font-size: 32px;
+  }
+  .flip-box p {
+    font-size: 15px;
+  }
+  .flip-box-button {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}

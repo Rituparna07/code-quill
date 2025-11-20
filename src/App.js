@@ -4,16 +4,19 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { motion, useAnimation } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 
-import Header from './components/Header'; // your nav with handleNav(section)
+import Header from './components/Header';
 import Footer from './components/Footer';
 
-import Home from './Pages/Home';
-import OurservicesPage from './Pages/OurservicesPage';
-import AboutusPage from './Pages/AboutusPage';
-import LoanProcess from './Pages/LoanProcess';
-import LoanApplyForm from './Pages/LoanApplyForm';
-import ContactPage from './Pages/ContactPage';
-import CheckStatus from './Pages/CheckStatus';
+import Hero from './Pages/Hero';
+import Contact from './Pages/Contact';
+import Services from './Pages/Services';
+import Testimonial from './Pages/Testimonial';
+import ServicesPage from './Pages/ServicesPage';
+import Project from './Pages/Project';
+import AboutPage from './Pages/AboutPage';
+import ProjectPage from './Pages/ProjectPage';
+import AboutUs from './Pages/AboutUs';
+import LogoSection from './Pages/LogoSection';
 
 // Scroll to top on route change
 const ScrollToTop = () => {
@@ -55,7 +58,7 @@ const ScrollFadeUp = ({ children, delay = 0 }) => {
   );
 };
 
-// ✅ Home Page wrapper with scroll-to-section logic
+// Home wrapper with scroll-to-section logic
 function HomeWrapper() {
   const location = useLocation();
   const section = location.state?.section;
@@ -66,7 +69,7 @@ function HomeWrapper() {
       if (el) {
         setTimeout(() => {
           el.scrollIntoView({ behavior: 'smooth' });
-        }, 500); // delay ensures animation mount
+        }, 500);
       }
     }
   }, [section]);
@@ -74,24 +77,30 @@ function HomeWrapper() {
   return (
     <>
       <ScrollFadeUp delay={0}>
-        <section id="home"><Home /></section>
+        <section id="home"><Hero /></section>
+      </ScrollFadeUp>
+      <ScrollFadeUp delay={0}>
+        <section id="about"><AboutUs /></section>
       </ScrollFadeUp>
 
       <ScrollFadeUp delay={0.2}>
-        <section id="aboutus"><AboutusPage /></section>
+        <section id="services"><Services /></section>
+      </ScrollFadeUp>
+      <ScrollFadeUp delay={0.2}>
+        <section id="project"><Project /></section>
       </ScrollFadeUp>
 
-      <ScrollFadeUp delay={0.4}>
-        <section id="services"><OurservicesPage /></section>
+      <ScrollFadeUp delay={0.2}>
+        <section id="testimonial"><Testimonial /></section>
+      </ScrollFadeUp>
+      
+      <ScrollFadeUp delay={0.2}>
+        <section id="logosection"><LogoSection /></section>
       </ScrollFadeUp>
 
-      <ScrollFadeUp delay={0.6}>
-        <section id="loanprocess"><LoanProcess /></section>
-      </ScrollFadeUp>
-
-      <ScrollFadeUp delay={0.8}>
-        <section id="contact"><ContactPage /></section>
-      </ScrollFadeUp>
+      {/* <ScrollFadeUp delay={0.4}>
+        <section id="contact"><Contact /></section>
+      </ScrollFadeUp> */}
     </>
   );
 }
@@ -100,14 +109,15 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <Header /> {/* Include buttons that call navigate('/', { state: { section: 'aboutus' } }) */}
-
+      <Header />
       <Routes>
         <Route path="/" element={<HomeWrapper />} />
-        <Route path="/status" element={<CheckStatus />} />
-        <Route path="/apply" element={<LoanApplyForm />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/services/:slug" element={<ServicesPage />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/aboutus" element={<AboutPage />} />
+        <Route path="/projects/:slug" element={<ProjectPage />} />
       </Routes>
-
       <Footer />
     </Router>
   );

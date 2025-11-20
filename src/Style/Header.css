@@ -1,0 +1,264 @@
+/* ====== MAIN NAVBAR ====== */
+.mainNav {
+  width: 100%;
+  height: 60px;
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: black;
+  text-transform: uppercase;
+  padding: 0 30px;
+  background: linear-gradient(to top, #295c88 0%, #1c3d63 100%);
+
+}
+
+/* Logo */
+.logo-code {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #dfe3e6;
+}
+.logo-quill {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #00b87c;
+  margin-left: 6px;
+}
+
+/* Desktop Links */
+.mainNav__links {
+   display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.mainNav__link {
+  letter-spacing: 1px;
+  font-size: 16px;
+  margin-left: 20px;
+  font-weight: 600;
+  box-shadow: inset 0px -10px 0px rgba(0, 184, 124, 0.4);
+  transition: all 0.4s ease, transform 0.2s ease;
+  padding: 1px 2px;
+  color: #e5e5e5;
+  
+}
+.mainNav__link:hover {
+  transform: translateY(-5px);
+  box-shadow: inset 0px -28px 0px #00b87c;
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+  cursor: pointer;
+}
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #0a2f4f;
+  border-radius: 4px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  padding: 5px 0;
+  min-width: 200px;
+  z-index: 9999;
+}
+.dropdown:hover .dropdown-menu {
+  display: flex;
+}
+.dropdown-item {
+  padding: 10px 15px;
+  text-align: left;
+  font-size: 14px;
+  background: #0a2f4f;
+  color: #e5e5e5;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  text-transform: none;
+  transition: background 0.3s;
+}
+.dropdown-item:hover {
+  background: #00b87c;
+  color: black;
+}
+
+/* Mobile Icon */
+.mainNav__icon {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mainNav__links {
+    display: none;
+  }
+  .mainNav__icon {
+    display: block;
+  }
+}
+
+/* ====== LET'S CHAT BUTTON ====== */
+.letsChat__container {
+  margin-left: 20px;
+}
+.letsChat__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #00b87c, #00a06b);
+  color: #fff;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 6px 14px rgba(0, 184, 124, 0.35);
+}
+.letsChat__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px rgba(0, 184, 124, 0.45);
+  filter: brightness(1.03);
+}
+.letsChat__btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(0, 184, 124, 0.3);
+}
+.letsChat__btn:focus-visible {
+  outline: 3px solid rgba(0, 184, 124, 0.5);
+  outline-offset: 2px;
+}
+.letsChat__btn .btn-icon {
+  font-size: 18px;
+  line-height: 1;
+  animation: phoneRing 1.6s ease-in-out infinite;
+  transform-origin: 55% 15%;
+}
+@keyframes phoneRing {
+  0%   { transform: rotate(0deg); }
+  10%  { transform: rotate(-15deg); }
+  20%  { transform: rotate(12deg); }
+  30%  { transform: rotate(-10deg); }
+  40%  { transform: rotate(8deg); }
+  50%  { transform: rotate(-6deg); }
+  60%  { transform: rotate(4deg); }
+  70%  { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+@media (max-width: 768px) {
+  .letsChat__btn {
+    padding: 8px 14px;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .letsChat__btn .btn-icon {
+    font-size: 16px;
+  }
+}
+
+/* ====== MOBILE MENU ====== */
+.mobileMenu {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+  background: #0a2f4f;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  z-index: 9999;
+}
+.mobileMenu__link {
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e5e5e5;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.3s;
+}
+.mobileMenu__link:hover {
+  background: #00b87c;
+  color: black;
+}
+
+/* Mobile Dropdown Submenu */
+.mobileSubMenu {
+  display: flex;
+  flex-direction: column;
+  padding-left: 20px;
+  background: #0a2f4f;
+}
+.mobileMenu__subLink {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e5e5e5;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.mobileMenu__subLink:hover {
+  background: #00b87c;
+  color: black;
+}
+
+/* ====== FLOATING MOBILE CHAT BUTTON ====== */
+.floatingSideBtn {
+  position: fixed;
+  top: 13%;
+  right: -60px;
+  transform: translateY(-50%);
+  background: #00b87c;
+  color: white;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px 0 0 8px;
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: right 0.3s ease, background 0.3s;
+}
+.floatingSideBtn:hover {
+  right: 0;
+  background: #00a06b;
+}
+@keyframes phoneShake {
+  0% { transform: translateY(-50%) rotate(0deg); }
+  20% { transform: translateY(-50%) rotate(-15deg); }
+  40% { transform: translateY(-50%) rotate(15deg); }
+  60% { transform: translateY(-50%) rotate(-15deg); }
+  80% { transform: translateY(-50%) rotate(15deg); }
+  100% { transform: translateY(-50%) rotate(0deg); }
+}
+@media (max-width: 768px) {
+  .floatingSideBtn {
+    display: flex;
+  }
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .mainNav__links {
+    display: none;
+  }
+  .mainNav__icon {
+    display: block;
+  }
+}
+
